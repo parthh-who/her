@@ -1,0 +1,586 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Happy Birthday My Love</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css?family=Dancing+Script:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- anime.js CDN -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
+
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0 }
+    html, body { height: 100% }
+    html { scroll-behavior: smooth; } /* smooth scroll */
+    body { font-family: 'Poppins', sans-serif; color: #333; line-height: 1.6; overflow-x: hidden; scroll-behavior: smooth }
+
+    /* Particles layer */
+    .particles { position: fixed; inset: 0; pointer-events: none; z-index: 1 }
+    .particle { position: absolute; font-size: 20px; opacity: 0.85; animation: float 6s ease-in-out infinite }
+    @keyframes float {
+      0%,100% { transform: translateY(0) rotate(0deg) }
+      25% { transform: translateY(-20px) rotate(5deg) }
+      50% { transform: translateY(-10px) rotate(-5deg) }
+      75% { transform: translateY(-30px) rotate(3deg) }
+    }
+
+    /* Fireworks / celebration containers */
+    #celebration-root { position: fixed; inset: 0; pointer-events: none; z-index: 9999; overflow: hidden; }
+    .fw-piece { position: absolute; will-change: transform, opacity; user-select: none; font-size: 18px; text-shadow: 0 2px 6px rgba(0,0,0,0.12); }
+    .fw-dot { width: 8px; height: 8px; border-radius: 50%; position: absolute; will-change: transform, opacity; }
+
+    /* Hero */
+    .hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; position: relative; z-index: 2; overflow: hidden; background: linear-gradient(135deg,#ff9a9e 0%,#fecfef 50%,#fecfef 100%) }
+    .hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(circle at 30% 20%,rgba(255,182,193,0.3) 0%,transparent 70%),radial-gradient(circle at 70% 80%,rgba(255,192,203,0.2) 0%,transparent 70%); pointer-events: none }
+    .hero-content { text-align: center; padding: 20px; max-width: 1100px }
+
+    .typewriter { font-family: 'Dancing Script', cursive; font-size: clamp(2.5rem,6vw,4.5rem); font-weight: 700; color: #8b3a3a; white-space: nowrap; overflow: hidden; border-right: 3px solid #8b3a3a; width: 0; animation: typewriter 3.5s steps(26) 0.8s forwards, blink 1s infinite 4.5s; display: inline-block }
+    @keyframes typewriter { to { width: 100% } }
+    @keyframes blink { 0%,50% { border-color: #8b3a3a } 51%,100% { border-color: transparent } }
+
+    .subtitle { font-size: clamp(1.05rem,2.2vw,1.3rem); color: #8b3a3a; margin-top: 18px; opacity: 0; transform: translateY(20px); animation: fadeInUp .8s ease .9s forwards }
+
+    .floating-hearts { display: flex; justify-content: center; gap: 16px; margin: 28px 0; opacity: 0; transform: translateY(20px); animation: fadeInUp .8s ease 1.2s forwards }
+    .floating-hearts .heart { font-size: 1.8rem; animation: bounce 2s ease-in-out infinite }
+    .floating-hearts .heart:nth-child(2) { animation-delay: .15s }
+    .floating-hearts .heart:nth-child(3) { animation-delay: .3s }
+    @keyframes bounce { 0%,20%,50%,80%,100% { transform: translateY(0) } 40% { transform: translateY(-18px) } 60% { transform: translateY(-8px) } }
+
+    .cta-button { background: linear-gradient(45deg,#ff6b6b,#ff8e8e); color: #fff; border: none; padding: 12px 28px; font-size: 1.05rem; font-weight: 600; border-radius: 40px; cursor: pointer; box-shadow: 0 10px 30px rgba(255,107,107,0.25); transition: all .25s ease; opacity: 0; transform: translateY(10px); animation: fadeInUp .8s ease 1.6s forwards }
+    .cta-button:hover { transform: translateY(-4px) scale(1.02); box-shadow: 0 15px 40px rgba(255,107,107,0.35) }
+
+    .scroll-indicator { position: absolute; bottom: 30px; left: 50%; transform: translateX(-50%); opacity: 0; animation: fadeInUp .8s ease 2s forwards }
+    .scroll-arrow { width: 30px; height: 50px; border: 2px solid #8b3a3a; border-radius: 25px; position: relative }
+    .scroll-arrow::before { content: ''; position: absolute; top: 8px; left: 50%; transform: translateX(-50%); width: 6px; height: 6px; background: #8b3a3a; border-radius: 50%; animation: scrollDot 2s infinite }
+    @keyframes scrollDot { 0% { top: 8px; opacity: 1 } 100% { top: 32px; opacity: 0 } }
+
+    /* Gallery */
+    .gallery-section { padding: 80px 0; background: linear-gradient(180deg,#fff5f5 0%,#fef7f7 100%) }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px }
+    .section-title { font-family: 'Dancing Script', cursive; font-size: clamp(2rem,5vw,3.5rem); color: #8b3a3a; text-align: center; margin-bottom: 40px; opacity: 0; transform: translateY(30px); transition: all .6s }
+    .section-title.aos-animate { opacity: 1; transform: translateY(0) }
+
+    .gallery-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(260px,1fr)); gap: 22px }
+    .photo-card { border-radius: 16px; overflow: hidden; box-shadow: 0 8px 24px rgba(0,0,0,0.08); opacity: 0; transform: translateY(30px); transition: all .6s }
+    .photo-card.aos-animate { opacity: 1; transform: translateY(0) }
+
+    .photo-container { position: relative; height: 300px; background: #eee }
+    .photo-container img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .5s ease }
+    .photo-container:hover img { transform: scale(1.08) rotate(1.5deg) }
+
+    .photo-overlay { position: absolute; inset: 0; background: linear-gradient(to bottom,transparent 0%,rgba(0,0,0,0.6) 100%); display: flex; flex-direction: column; justify-content: flex-end; padding: 16px; opacity: 0; transition: opacity .25s ease }
+    .photo-container:hover .photo-overlay { opacity: 1 }
+    .photo-caption { color: #fff; font-size: 1rem; font-weight: 500; margin-bottom: 8px; transform: translateY(10px); transition: transform .25s ease }
+    .photo-container:hover .photo-caption { transform: translateY(0) }
+
+    .like-btn { background: none; border: none; color: white; font-size: 1.2rem; cursor: pointer; align-self: flex-end; transition: transform .2s }
+    .like-btn:hover { transform: scale(1.1) }
+    .like-btn.liked .heart-icon { color: #ff6b6b }
+
+    /* Message */
+    .message-section { padding: 80px 0; background: linear-gradient(135deg,#667eea 0%,#764ba2 100%); color: #fff }
+    .message-card { background: rgba(255,255,255,0.06); backdrop-filter: blur(12px); border-radius: 20px; padding: 40px 30px; max-width: 900px; margin: 0 auto; box-shadow: 0 20px 40px rgba(0,0,0,0.12); border: 1px solid rgba(255,255,255,0.08); text-align: center }
+    .message-title { font-family: 'Dancing Script', cursive; font-size: clamp(1.6rem,3.4vw,2.4rem); margin-bottom: 22px; color: #fff }
+    .message-text { font-size: 1.05rem; line-height: 1.8; margin-bottom: 12px; opacity: 0; transform: translateY(15px); transition: all .5s }
+    .message-text.fade-in-animate { opacity: 1; transform: translateY(0) }
+    .message-signature { font-family: 'Dancing Script', cursive; font-size: 1.25rem; color: #ffeb3b; margin-top: 12px }
+
+    .message-hearts { display: flex; justify-content: center; gap: 16px; margin-top: 16px }
+    .heart-animation { font-size: 1.8rem; animation: heartBeat 1.4s ease-in-out infinite }
+    .heart-animation:nth-child(1) { animation-delay: 0s }
+    .heart-animation:nth-child(2) { animation-delay: 0.28s }
+    .heart-animation:nth-child(3) { animation-delay: 0.56s }
+    @keyframes heartBeat { 0%,100% { transform: scale(1) } 25% { transform: scale(1.18) } 50% { transform: scale(1.08) } }
+
+    /* Footer */
+    .footer { background: #8b3a3a; color: #fff; text-align: center; padding: 22px 0 }
+
+    /* Utility animations */
+    @keyframes fadeInUp { from { opacity: 0; transform: translateY(30px) } to { opacity: 1; transform: translateY(0) } }
+
+    /* Responsive tweaks */
+    @media (max-width: 768px) {
+      .typewriter { white-space: normal; border-right: none; animation: none; width: auto }
+      .photo-container { height: 230px }
+      .gallery-grid { gap: 16px }
+      .hero { padding: 30px 10px }
+    }
+    @media (max-width: 480px) {
+      .cta-button { padding: 10px 18px; font-size: 0.95rem }
+      .section-title { margin-bottom: 28px }
+      .message-card { padding: 28px 18px }
+    }
+
+    /* Slide window down effect */
+    .slide-window { animation: slideDownWindow 1.2s ease forwards }
+    @keyframes slideDownWindow { from { transform: translateY(0) } to { transform: translateY(40px) } }
+
+    /* Force grid columns with breakpoints */
+    .gallery-grid { grid-template-columns: repeat(3, 1fr) }
+    @media (max-width: 900px) { .gallery-grid { grid-template-columns: repeat(2, 1fr) } }
+    @media (max-width: 600px) { .gallery-grid { grid-template-columns: repeat(1, 1fr) } }
+
+    /* small helper for emoji style */
+    .emoji-burst { position: absolute; font-size: 20px; pointer-events: none; will-change: transform, opacity; text-shadow: 0 2px 6px rgba(0,0,0,0.12); }
+  </style>
+</head>
+
+<body>
+  <!-- Celebration root (anime.js will animate elements inside this) -->
+  <div id="celebration-root" aria-hidden="true"></div>
+
+  <div class="particles" id="particles"></div>
+
+  <section class="hero" id="hero">
+    <div class="hero-content container">
+      <h1 class="typewriter" id="typewriter">Happiest Birthday, Beautiful..!</h1>
+      <p class="subtitle">Today is all about celebrating you and the joy you bring to my life</p>
+
+      <div class="floating-hearts" aria-hidden>
+        <div class="heart">❤️</div>
+        <div class="heart">💞</div>
+        <div class="heart">💖</div>
+      </div>
+
+      <button class="cta-button" id="startBtn">Start the Celebration</button>
+    </div>
+
+    <div class="scroll-indicator"><div class="scroll-arrow"></div></div>
+  </section>
+
+  <!-- Gallery -->
+  <section class="gallery-section" id="gallery">
+    <div class="container">
+      <h2 class="section-title">Our Beautiful Memories</h2>
+      <div class="gallery-grid">
+
+        <!-- Photo cards -->
+        <article class="photo-card" data-aos="fade-up" data-delay="100">
+          <div class="photo-container">
+            <img src="moment.jpeg" alt="Beautiful moment">
+            <div class="photo-overlay">
+              <div class="photo-caption">Every moment with you is magical</div>
+              <button class="like-btn" onclick="toggleLike(this)" aria-label="Like photo"><span class="heart-icon">🤍</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="photo-card" data-aos="fade-up" data-delay="200">
+          <div class="photo-container">
+            <img src="smile.jpeg" alt="Sweet memory">
+            <div class="photo-overlay">
+              <div class="photo-caption">Your smile lights up my world</div>
+              <button class="like-btn" onclick="toggleLike(this)" aria-label="Like photo"><span class="heart-icon">🤍</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="photo-card" data-aos="fade-up" data-delay="300">
+          <div class="photo-container">
+            <img src="mirrored.jpeg" alt="Happy times">
+            <div class="photo-overlay">
+              <div class="photo-caption">Mirror watching your beauty secretly👀</div>
+              <button class="like-btn" onclick="toggleLike(this)" aria-label="Like photo"><span class="heart-icon">🤍</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="photo-card" data-aos="fade-up" data-delay="400">
+          <div class="photo-container">
+            <img src="pariii.jpeg" alt="Love moment">
+            <div class="photo-overlay">
+              <div class="photo-caption">Pariii🦋💞</div>
+              <button class="like-btn" onclick="toggleLike(this)" aria-label="Like photo"><span class="heart-icon">🤍</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="photo-card" data-aos="fade-up" data-delay="500">
+          <div class="photo-container">
+            <img src="memories.jpeg" alt="Beautiful day">
+            <div class="photo-overlay">
+              <div class="photo-caption">Creating memories together</div>
+              <button class="like-btn" onclick="toggleLike(this)" aria-label="Like photo"><span class="heart-icon">🤍</span></button>
+            </div>
+          </div>
+        </article>
+
+        <article class="photo-card" data-aos="fade-up" data-delay="600">
+          <div class="photo-container">
+            <img src="bachiiiiiii.jpeg" alt="Romantic moment">
+            <div class="photo-overlay">
+              <div class="photo-caption">Cutieee👀💞🦋✨</div>
+              <button class="like-btn" onclick="toggleLike(this)" aria-label="Like photo"><span class="heart-icon">🤍</span></button>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Message -->
+  <section class="message-section" id="message">
+    <div class="container">
+      <div class="message-card" data-aos>
+        <h2 class="message-title">A Special Message for You</h2>
+        <div class="message-content">
+          <p class="message-text">On this special day, I want you to know how grateful I am to have you in my life. Your laughter fills my days with joy, You are the one reason behind my happiness....💖✨🦋 Thats why i Love or Like You the Most...💞🦋✨</p>
+          <p class="message-text">Chalo, Lets celebrate you—your kindness, your beauty, your amazing spirit, and all the wonderful things that make you uniquely you✨💛. I hope this new year nahi yaar ye nhi.. every year of your life brings you endless happiness and incredible adventures✈️🌈💫. Hameshaa khush rahiyee aur haste rahiye aur masti kariye yaar i miss those things most💙🥹🦋✨</p>
+          <p class="message-signature">Happy Birthday, Charmenderr🐧💖🦋✨! Here's to many more years of laughter, love, and beautiful memories together. ye kehta toh nhi pr Thank You for coming in my Life aapke aane ke baad se i would say i am more happier🌺💞🦋</p>
+        </div>
+
+        <div class="message-hearts" aria-hidden>
+          <span class="heart-animation">❤️</span>
+          <span class="heart-animation">💖</span>
+          <span class="heart-animation">💞</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div class="container"><p>&copy; 2025 parthh. Made with ❤️ for the most amazing person in the world</p></div>
+  </footer>
+
+  <script>
+    // -----------------------
+    // Utility: create particles (floating background)
+    // -----------------------
+    function createParticles() {
+      const particlesEl = document.getElementById('particles');
+      const particleEmojis = ['❤️','💞','💖','💗','✨','💫','🦋','🌺'];
+      for (let i = 0; i < 15; i++) {
+        const particle = document.createElement('div');
+        particle.className = 'particle';
+        particle.innerText = particleEmojis[Math.floor(Math.random() * particleEmojis.length)];
+        particle.style.left = Math.random() * 100 + '%';
+        particle.style.top = Math.random() * 100 + '%';
+        particle.style.fontSize = (12 + Math.random() * 20) + 'px';
+        particle.style.animationDuration = (4 + Math.random() * 4) + 's';
+        particle.style.animationDelay = (Math.random() * 3) + 's';
+        particlesEl.appendChild(particle);
+      }
+    }
+
+    // -----------------------
+    // Like button logic
+    // -----------------------
+    function toggleLike(button) {
+      const heartIcon = button.querySelector('.heart-icon');
+      button.classList.toggle('liked');
+      if (button.classList.contains('liked')) {
+        heartIcon.textContent = '❤️';
+        createFloatingHeart(button);
+      } else {
+        heartIcon.textContent = '🤍';
+      }
+    }
+
+    function createFloatingHeart(button) {
+      const heart = document.createElement('div');
+      heart.innerText = '❤️';
+      heart.style.position = 'absolute';
+      heart.style.fontSize = '18px';
+      heart.style.pointerEvents = 'none';
+      heart.style.zIndex = 2000;
+      const rect = button.getBoundingClientRect();
+      heart.style.left = (rect.left + rect.width / 2) + window.scrollX + 'px';
+      heart.style.top = (rect.top - 10) + window.scrollY + 'px';
+      document.body.appendChild(heart);
+      heart.animate([
+        { transform: 'translateY(0) scale(1)', opacity: 1 },
+        { transform: 'translateY(-60px) scale(1.4)', opacity: 0 }
+      ], { duration: 1200, easing: 'ease-out' }).onfinish = () => heart.remove();
+    }
+
+    // -----------------------
+    // Scroll & reveal animations (IntersectionObserver)
+    // -----------------------
+    function setupScrollAnimations() {
+      const observerOptions = { threshold: 0.15, rootMargin: '0px 0px -10px 0px' };
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('aos-animate');
+            if (entry.target.classList.contains('message-card')) {
+              animateMessageText();
+            }
+          }
+        });
+      }, observerOptions);
+
+      document.querySelectorAll('[data-aos], .section-title, .message-card, .photo-card').forEach(el => {
+        observer.observe(el);
+        const delay = el.getAttribute('data-delay');
+        if (delay) el.style.transitionDelay = (parseInt(delay) / 1000) + 's';
+      });
+    }
+
+    function animateMessageText() {
+      document.querySelectorAll('.message-text').forEach((text, i) => {
+        setTimeout(() => text.classList.add('fade-in-animate'), i * 350);
+      });
+    }
+
+    // -----------------------
+    // Photo entrance animation observer
+    // -----------------------
+    function setupPhotoObserver() {
+      const photoObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const img = entry.target.querySelector('img');
+            if (img) img.style.animation = 'photoEnter .7s ease-out forwards';
+          }
+        });
+      }, { threshold: 0.25 });
+
+      document.querySelectorAll('.photo-card').forEach(card => photoObserver.observe(card));
+
+      const style = document.createElement('style');
+      style.textContent = `@keyframes photoEnter{from{transform:scale(.92) rotate(-3deg);opacity:0}to{transform:scale(1) rotate(0);opacity:1}}`;
+      document.head.appendChild(style);
+    }
+
+    // -----------------------
+    // Celebration: anime.js fireworks + emoji bursts
+    // -----------------------
+    // Creates smooth anime.js fireworks and emoji bursts. Called by startGrandCelebration.
+    (function () {
+      const root = document.getElementById('celebration-root');
+
+      // Clean up old elements quickly
+      function cleanupOld() {
+        root.querySelectorAll('.fw-piece, .emoji-burst, .fw-dot').forEach(el => el.remove());
+      }
+
+      // Create a single fireworks burst (anime.js) at x,y (viewport coords)
+      function createFireworkBurst(x, y, options = {}) {
+        const count = options.count || 28;
+        const colors = options.colors || ['#ff6b6b', '#ffd166', '#ff9a9e', '#f78ca0', '#ffd1dc', '#ffb3c6'];
+        const pieces = [];
+
+        for (let i = 0; i < count; i++) {
+          const dot = document.createElement('div');
+          dot.className = 'fw-dot';
+          dot.style.left = (x - 4) + 'px';
+          dot.style.top = (y - 4) + 'px';
+          dot.style.background = colors[i % colors.length];
+          dot.style.opacity = '1';
+          root.appendChild(dot);
+          pieces.push(dot);
+        }
+
+        // animate each dot outward in a circle using anime.js
+        anime({
+          targets: pieces,
+          left: function (el, i) {
+            const angle = (i / count) * (Math.PI * 2) + (Math.random() - 0.5) * 0.4;
+            const distance = 80 + Math.random() * 160;
+            return x + Math.cos(angle) * distance + 'px';
+          },
+          top: function (el, i) {
+            const angle = (i / count) * (Math.PI * 2) + (Math.random() - 0.5) * 0.4;
+            const distance = 80 + Math.random() * 160;
+            // upward bias
+            return y + Math.sin(angle) * distance - (20 + Math.random() * 40) + 'px';
+          },
+          opacity: [
+            { value: 1, duration: 0 },
+            { value: 0, duration: 900 + Math.random() * 700 }
+          ],
+          easing: 'cubicBezier(.2, .8, .2, 1)',
+          duration: 900 + Math.random() * 800,
+          delay: anime.stagger(6, { start: 0 }),
+          complete: function () {
+            pieces.forEach(p => p.remove());
+          }
+        });
+      }
+
+      // Create a stylized "firecracker" chain (multiple small bursts trailing up)
+      function createFirecrackerColumn(x, startY) {
+        const rings = 3 + Math.floor(Math.random() * 3);
+        for (let r = 0; r < rings; r++) {
+          setTimeout(() => {
+            createFireworkBurst(x + (Math.random() - 0.5) * 40, startY - (r * 70) - Math.random() * 20, { count: 16 + Math.floor(Math.random() * 12) });
+          }, r * 160);
+        }
+      }
+
+      // Emoji bursts (hearts, stars, sparkles) — more playful & romantic
+      function createEmojiBurst(x, y) {
+        const emojis = ['❤️', '💖', '💫', '✨', '💞', '🌟', '🎉'];
+        const count = 12;
+        const nodes = [];
+        for (let i = 0; i < count; i++) {
+          const el = document.createElement('div');
+          el.className = 'emoji-burst';
+          el.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+          el.style.left = x + 'px';
+          el.style.top = y + 'px';
+          el.style.opacity = '1';
+          const size = 14 + Math.floor(Math.random() * 18);
+          el.style.fontSize = size + 'px';
+          root.appendChild(el);
+          nodes.push(el);
+        }
+
+        anime({
+          targets: nodes,
+          translateX: function () { return (Math.random() - 0.5) * 220 },
+          translateY: function () { return - (50 + Math.random() * 220) },
+          scale: function () { return 0.8 + Math.random() * 1.2 },
+          opacity: [
+            { value: 1, duration: 0 },
+            { value: 0, duration: 900 + Math.random() * 600 }
+          ],
+          rotate: function () { return (Math.random() - 0.5) * 120 },
+          easing: 'easeOutCubic',
+          duration: 900 + Math.random() * 900,
+          delay: anime.stagger(10),
+          complete: () => nodes.forEach(n => n.remove())
+        });
+      }
+
+      // High-level launcher: combined anime.js fireworks + emoji bursts + some firecracker columns
+      function launchLargeShow() {
+        cleanupOld();
+        const vw = Math.max(document.documentElement.clientWidth || 0, window.innerWidth || 0);
+        const vh = Math.max(document.documentElement.clientHeight || 0, window.innerHeight || 0);
+
+        // central bursts
+        const centerX = vw / 2;
+        const topY = vh * 0.28;
+
+        // schedule a handful of bursts across the top half
+        const positions = [
+          [centerX, topY],
+          [vw * 0.22, topY + 40],
+          [vw * 0.78, topY + 40],
+          [vw * 0.12, topY + 70],
+          [vw * 0.88, topY + 70]
+        ];
+
+        positions.forEach((pos, idx) => {
+          setTimeout(() => {
+            createFireworkBurst(pos[0], pos[1], { count: 30 });
+            createEmojiBurst(pos[0], pos[1] + 10);
+          }, idx * 220);
+        });
+
+        // more randomized bursts
+        for (let i = 0; i < 6; i++) {
+          setTimeout(() => {
+            const x = (0.12 + Math.random() * 0.76) * vw;
+            const y = topY + Math.random() * 80;
+            createFireworkBurst(x, y, { count: 22 + Math.floor(Math.random() * 10) });
+            if (Math.random() < 0.7) createEmojiBurst(x, y);
+            if (Math.random() < 0.4) createFirecrackerColumn(x, vh * 0.85);
+          }, 900 + i * 170);
+        }
+
+        // final cluster
+        setTimeout(() => {
+          createFireworkBurst(centerX, topY - 30, { count: 44 });
+          createEmojiBurst(centerX, topY - 10);
+        }, 2200);
+
+        // clean anything left after a while
+        setTimeout(cleanupOld, 6000);
+      }
+
+      // expose functions
+      window.__celebration = {
+        launchLargeShow
+      };
+    })();
+
+    // -----------------------
+    // startGrandCelebration: triggers celebration then scrolls
+    // -----------------------
+    function startGrandCelebration(callbackAfterScroll) {
+      // small UX: pulse the button
+      const btn = document.getElementById('startBtn');
+      if (btn) {
+        anime({
+          targets: btn,
+          scale: [1, 1.06, 1],
+          duration: 420,
+          easing: 'easeOutQuad'
+        });
+      }
+
+      // Add slide-window effect to body (sliding down)
+      document.body.classList.add("slide-window");
+      document.documentElement.classList.add("slide-window");
+
+      // Launch anime.js + emoji show
+      if (window.__celebration && typeof window.__celebration.launchLargeShow === 'function') {
+        window.__celebration.launchLargeShow();
+      }
+
+      // Smooth scroll to gallery but wait a tiny bit so user sees the initial bursts
+      setTimeout(() => {
+        const el = document.getElementById('gallery');
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+
+        // remove slide effect after scroll completes (safe fallback 1.5s)
+        setTimeout(() => {
+          document.body.classList.remove("slide-window");
+          document.documentElement.classList.remove("slide-window");
+          if (typeof callbackAfterScroll === 'function') callbackAfterScroll();
+        }, 1500);
+      }, 470); // small delay: 470ms (short, lets initial fireworks pop)
+    }
+
+    // Attach button handler (keeps existing onclick-free)
+    document.addEventListener('DOMContentLoaded', () => {
+      createParticles();
+      setupScrollAnimations();
+      setupInteractions();
+      setupPhotoObserver();
+
+      // set accessible initial heart icons
+      document.querySelectorAll('.heart-icon').forEach(h => h.textContent = '🤍');
+
+      // wire the button
+      const btn = document.getElementById('startBtn');
+      if (btn) btn.addEventListener('click', () => startGrandCelebration());
+    });
+
+    // -----------------------
+    // Parallax & subtle interactions
+    // -----------------------
+    function setupInteractions() {
+      window.addEventListener('scroll', () => {
+        const scrolled = window.pageYOffset;
+        const hero = document.querySelector('.hero');
+        const parallaxSpeed = 0.25;
+        if (hero) hero.style.transform = `translateY(${scrolled * parallaxSpeed}px)`;
+
+        document.querySelectorAll('.particle').forEach((p, i) => {
+          const speed = 0.15 + (i % 3) * 0.05;
+          p.style.transform = `translateY(${scrolled * speed}px)`;
+        });
+      });
+
+      document.addEventListener('mousemove', (e) => {
+        const x = e.clientX / window.innerWidth;
+        const y = e.clientY / window.innerHeight;
+        const moveX = (x - 0.5) * 18;
+        const moveY = (y - 0.5) * 12;
+        const floatingHearts = document.querySelector('.floating-hearts');
+        if (floatingHearts) floatingHearts.style.transform = `translate(${moveX}px, ${moveY}px)`;
+      });
+    }
+
+  </script>
+</body>
+
+</html>
